@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Country {
+  id      String  @id @default(cuid())
+  code    String  @unique
+  name    String
+  mapName String
+  lat     Float
+  lng     Float
+  models  Model[]
+}
+
+model Model {
+  id                 String   @id @default(cuid())
+  modelId            String   @unique
+  name               String
+  family             String?
+  developer          String
+  releaseDate        String?
+  releaseYear        Int?
+  status             String
+  openness           String
+  openWeights        Boolean
+  license            String?
+  contextWindow      Int?
+  maxOutputTokens    Int?
+  archType           String?
+  archSummary        String?
+  archParams         String?
+  archActive         String?
+  archMoeExperts     Int?
+  archNotes          String?
+  modalitiesIn       String?
+  modalitiesOut      String?
+  capabilities       String?
+  pricingInput       Float?
+  pricingOutput      Float?
+  pricingCachedInput Float?
+  speedTps           Float?
+  ttftSeconds        Float?
+  paperUrl           String?
+  githubUrl          String?
+  huggingfaceUrl     String?
+  notes              String?
+  countryId          String
+  country            Country  @relation(fields: [countryId], references: [id])
+
+  @@index([countryId])
+  @@index([developer])
+}
+
+model Benchmark {
+  id             String           @id @default(cuid())
+  benchmarkId    String           @unique
+  name           String
+  category       String?
+  subcategory    String?
+  evaluationType String?
+  status         String
+  firstPublished String?
+  primaryMetric  String?
+  scoreUnit      String?
+  higherIsBetter Boolean
+  creator        String?
+  paperUrl       String?
+  githubUrl      String?
+  website        String?
+  description    String?
+
+  results     BenchmarkResult[]
+  leaderboard LeaderboardRow[]
+}
+
+model BenchmarkResult {
+  id             String    @id @default(cuid())
+  modelId        String
+  modelName      String
+  developer     String?
+  metricName     String
+  score          Float
+  scoreUnit      String?
+  subsetId       String?
+  taskId         String?
+  evalOrg        String?
+  evalDate       String?
+  configuration  String?
+  sourceUrl      String?
+  benchmarkRefId String
+  benchmark      Benchmark @relation(fields: [benchmarkRefId], references: [id])
+
+  @@index([modelId])
+  @@index([benchmarkRefId])
+}
+
+model LeaderboardRow {
+  id             String    @id @default(cuid())
+  benchmarkRefId String
+  benchmark      Benchmark @relation(fields: [benchmarkRefId], references: [id])
+  modelId        String
+  modelName      String
+  developer      String?
+  rank           Int
+  score          Float
+  metricName     String?
+  scoreUnit      String?
+  configuration  String?
+  evalOrg        String?
+  evalDate       String?
+  sourceUrl      String?
+  notes          String?
+
+  @@index([benchmarkRefId])
+  @@index([modelId])
+}

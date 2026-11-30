@@ -1,0 +1,51 @@
+[
+ {
+  "code": "CA",
+  "name": "Canada",
+  "mapName": "Canada",
+  "lat": 43.7,
+  "lng": -79.4
+ },
+ {
+  "code": "CN",
+  "name": "China",
+  "mapName": "China",
+  "lat": 35.9,
+  "lng": 104.2
+ },
+ {
+  "code": "FR",
+  "name": "France",
+  "mapName": "France",
+  "lat": 46.6,
+  "lng": 2.2
+ },
+ {
+  "code": "IL",
+  "name": "Israel",
+  "mapName": "Israel",
+  "lat": 31.4,
+  "lng": 34.9
+ },
+ {
+  "code": "KR",
+  "name": "South Korea",
+  "mapName": "South Korea",
+  "lat": 36.5,
+  "lng": 127.9
+ },
+ {
+  "code": "AE",
+  "name": "United Arab Emirates",
+  "mapName": "United Arab Emirates",
+  "lat": 24.0,
+  "lng": 54.0
+ },
+ {
+  "code": "US",
+  "name": "United States",
+  "mapName": "United States of America",
+  "lat": 39.8,
+  "lng": -98.6
+ }
+]
